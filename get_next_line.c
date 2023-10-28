@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/23 15:07:03 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/10/24 11:19:44 by mnijsen       ########   odam.nl         */
+/*   Updated: 2023/10/28 19:05:06 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,22 +96,23 @@ char	*get_next_line(int fd)
 	static char			*hold[1024];
 	char				*output;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || read(fd, 0, 0) < 0)
+	if (BUFFER_SIZE <= 0 || fd < 0)
 		return (NULL);
+	if (read(fd, 0, 0) < 0)
+	{
+		ft_strbzero(hold[fd]);
+		return (NULL);
+	}
 	if (!(find_n(hold[fd]) < 0))
 		output = line_return(hold[fd]);
 	else
-	{
 		output = read_next_line(hold, fd);
-		if (output == NULL)
-			return (NULL);
-	}
 	if ((find_n(hold[fd]) == -1))
 		hold[fd][0] = '\0';
 	else if (hold[fd] != NULL)
 		hold[fd] = (char *)ft_memcpy(hold[fd], &hold[fd][find_n(hold[fd]) + 1],
 				ft_strlen(&hold[fd][find_n(hold[fd]) + 1]));
-	if (output[0] == '\0')
+	if (output && output[0] == '\0')
 	{
 		free (output);
 		return (NULL);

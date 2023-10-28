@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/23 15:07:03 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/10/23 17:34:06 by mnijsen       ########   odam.nl         */
+/*   Updated: 2023/10/28 22:52:16 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ char	*line_return(char *str)
 	int			i;
 
 	s2 = (char *)malloc((n_pos + 2) * sizeof(char));
-	if (s2 == NULL)
+	if (!s2)
+		
 		return (NULL);
 	i = -1;
 	while (++i < n_pos || (i == n_pos && str[i] == '\n'))
@@ -58,9 +59,7 @@ char	*find_next_line(char **hold, int fd, int *bytes_read)
 		if (!hold[fd])
 			hold[fd] = ft_strdup(buffer);
 		else
-		{
-			hold[fd] = ft_strjoin(hold[fd], buffer);
-		}
+			ft_strappend(&hold[fd], buffer);
 		if (!hold[fd])
 		{
 			free(buffer);
@@ -80,14 +79,22 @@ char	*read_next_line(char **hold, int fd)
 
 	bytes_read = 1;
 	temp = find_next_line(hold, fd, &bytes_read);
+	if(!temp)
+		return (NULL);
 	if (bytes_read == 0)
 	{
 		temp = ft_strdup(hold[fd]);
+		if (!temp)
+			return (NULL);
 		free(hold[fd]);
 		hold[fd] = NULL;
 	}
 	else
+	{
 		temp = line_return(hold[fd]);
+		if (!temp)
+			return (NULL);
+	}
 	return (temp);
 }
 
@@ -96,16 +103,19 @@ char	*get_next_line(int fd)
 	static char			*hold[1024];
 	char				*output;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || read(fd, 0, 0) < 0)
+	if (BUFFER_SIZE <= 0 || fd < 0)
 		return (NULL);
+	if (read(fd, 0, 0) < 0)
+	{
+		ft_strbzero(hold[fd]);
+		return (NULL);
+	}
 	if (!(find_n(hold[fd]) < 0))
 		output = line_return(hold[fd]);
 	else
-	{
 		output = read_next_line(hold, fd);
-		if (output == NULL)
-			return (NULL);
-	}
+	if (output == NULL)
+		return (NULL);
 	if ((find_n(hold[fd]) == -1))
 		hold[fd][0] = '\0';
 	else if (hold[fd] != NULL)
@@ -113,7 +123,7 @@ char	*get_next_line(int fd)
 				ft_strlen(&hold[fd][find_n(hold[fd]) + 1]));
 	if (output[0] == '\0')
 	{
-		free (output);
+		free(output);
 		return (NULL);
 	}
 	return (output);

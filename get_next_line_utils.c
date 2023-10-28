@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/23 15:06:43 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/10/23 17:32:37 by mnijsen       ########   odam.nl         */
+/*   Updated: 2023/10/28 18:57:29 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,4 +85,20 @@ char	*ft_strjoin(char *s1, char const *s2)
 	str[i] = '\0';
 	free (s1);
 	return (str);
+}
+
+void	ft_strbzero(void *s)
+{
+	char	*str;
+	size_t	i;
+
+	i = 0;
+	if (!s)
+		return ;
+	str = (char *)s;
+	while (str[i])
+	{
+		str[i] = '\0';
+		i++;
+	}
 }

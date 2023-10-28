@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/16 15:40:20 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/10/23 17:33:54 by mnijsen       ########   odam.nl         */
+/*   Updated: 2023/10/28 22:52:31 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ typedef struct s_list
 size_t	ft_strlen(const char *s);
 void	*ft_memcpy(void *dest, const void *sorc, size_t n);
 char	*ft_strdup(const char *s);
-char	*ft_strjoin(char *s1, char const *s2);
+void	ft_strappend(char **s1, char const *s2);
+void	ft_strbzero(void *s);
 
 char	*get_next_line(int fd);
 
