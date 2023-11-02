@@ -5,12 +5,55 @@
 /*                                                     +:+                    */
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
-/*   Created: 2023/10/23 15:06:43 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/10/28 18:57:29 by mnijsen       ########   odam.nl         */
+/*   Created: 2023/11/01 22:02:27 by mnijsen       #+#    #+#                 */
+/*   Updated: 2023/11/02 18:20:16 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	char	*substr;
+	size_t	i;
+	size_t	j;
+
+	if (len == 0)
+		len = ft_strlen(s);
+	substr = (char *)ft_calloc(len + 1, sizeof(char));
+	if (substr == NULL)
+		return (NULL);
+	i = start;
+	j = 0;
+	while (s[i] && j < len)
+	{
+		substr[j] = s[i];
+		i++;
+		j++;
+	}
+	return (substr);
+}
+
+void	*ft_calloc(size_t nmemb, size_t size)
+{
+	unsigned long long	tot_size;
+	void				*alloc;
+
+	if (nmemb == 0 || size == 0)
+		return (NULL);
+	else
+		tot_size = nmemb * size;
+	if (tot_size / size == nmemb)
+	{
+		alloc = malloc(tot_size);
+		if (!alloc)
+			return (NULL);
+		ft_bzero(alloc, tot_size);
+		return (alloc);
+	}
+	else
+		return (NULL);
+}
 
 size_t	ft_strlen(const char *s)
 {
@@ -18,87 +61,39 @@ size_t	ft_strlen(const char *s)
 
 	i = 0;
 	while (s[i] != 0)
-	{
 		i++;
-	}
 	return (i);
 }
 
-void	*ft_memcpy(void *dest, const void *sorc, size_t n)
-{
-	size_t		i;
-	char		*dst;
-	const char	*src;
-
-	i = 0;
-	dst = (char *)dest;
-	src = (const char *)sorc;
-	while (i < n)
-	{
-		dst[i] = src[i];
-		i++;
-	}
-	dst[i] = '\0';
-	return (dest);
-}
-
-char	*ft_strdup(const char *s)
-{
-	char	*s2;
-	size_t	i;
-
-	i = 0;
-	while (s[i])
-		i++;
-	s2 = (char *)malloc((i + 1) * sizeof(char));
-	if (s2 == NULL)
-		return (NULL);
-	i = 0;
-	while (s[i])
-	{
-		s2[i] = s[i];
-		i++;
-	}
-	s2[i] = '\0';
-	return (s2);
-}
-
-char	*ft_strjoin(char *s1, char const *s2)
-{
-	char	*str;
-	size_t	i;
-	size_t	j;
-
-	i = 0;
-	str = (char *)malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
-	if (str == NULL)
-		return (NULL);
-	i = 0;
-	j = 0;
-	while (s1[i])
-	{
-		str[i] = s1[i];
-		i++;
-	}
-	while (s2[j])
-		str[i++] = s2[j++];
-	str[i] = '\0';
-	free (s1);
-	return (str);
-}
-
-void	ft_strbzero(void *s)
+void	ft_bzero(void *s, size_t n)
 {
 	char	*str;
 	size_t	i;
 
-	i = 0;
-	if (!s)
+	if (!s || !n)
 		return ;
+	i = 0;
 	str = (char *)s;
-	while (str[i])
+	while (i < n)
 	{
 		str[i] = '\0';
 		i++;
 	}
+}
+
+char	*ft_strchr(const char *s, int c)
+{
+	int	i;
+
+	c %= 256;
+	i = 0;
+	while (s[i])
+	{
+		if (s[i] == c)
+			return ((char *)&s[i]);
+		i++;
+	}
+	if (c == '\0')
+		return ((char *)&s[i]);
+	return (NULL);
 }

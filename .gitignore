@@ -1,7 +1,2 @@
 a.out
-*.o
-*.a
-*test.c
 test*
-*Tester/
-Makefile
